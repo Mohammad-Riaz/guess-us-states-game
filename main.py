@@ -19,10 +19,7 @@ while len(correct_guesses) < 50:
     guessed_state = states_data[states_data.state == answer_state]
 
     if answer_state == "Exit":
-        missed_states = []
-        for state in all_states:
-            if state not in correct_guesses:
-                missed_states.append(state)
+        missed_states = [state for state in all_states if state not in correct_guesses]
         missed_states_data = pandas.DataFrame(missed_states)
         missed_states_data.to_csv("states_to_learn.csv")
         break
